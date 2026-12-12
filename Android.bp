@@ -516,6 +516,10 @@ cc_prebuilt_library_shared {
                 "android.hardware.graphics.mapper@4.0",
                 "libgralloc.qti",
                 "libgralloctypes",
+                "libbinder_ndk",
+                "libvndksupport",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "libmapperutils",
                 "vendor.qti.hardware.display.mapperextensions@1.1",
                 "libhidlbase",
                 "libutils",
@@ -1336,6 +1340,10 @@ cc_prebuilt_library_shared {
                 "libnativewindow",
                 "vendor.qti.hardware.display.mapper@4.0",
                 "android.hardware.graphics.mapper@4.0",
+                "libbinder_ndk",
+                "libvndksupport",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "libmapperutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -1813,6 +1821,9 @@ cc_prebuilt_library_shared {
                 "libadreno_utils",
                 "libnativewindow",
                 "libvndksupport",
+                "android.hardware.graphics.allocator-V2-ndk",
+                "libbinder_ndk",
+                "libmapperutils",
                 "libgralloc.qti",
                 "libgralloctypes",
                 "vendor.qti.hardware.display.mapper@4.0",
@@ -2346,10 +2357,11 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libhardware",
                 "libutils",
-                "libhidlbase",
-                "libhidlmemory",
-                "android.hidl.memory@1.0",
-                "vendor.qti.qspmhal@1.0",
+                "libbase",
+                "libbinder_ndk",
+                "vendor.qti.qspmhal-V1-ndk",
+                "vendor.qti.snapdragonServices-V2-ndk",
+                "libqspm-mem-utils-vendor",
                 "libdl",
                 "libz",
                 "liblog",
@@ -2364,30 +2376,6 @@ cc_prebuilt_library_shared {
     soc_specific: true,
 }
 
-cc_prebuilt_library_shared {
-    name: "libadreno_compiler_cl",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libadreno_compiler_cl.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
 
 cc_prebuilt_library_shared {
     name: "libadreno_utils",
@@ -3900,6 +3888,9 @@ cc_prebuilt_library_shared {
                 "libz",
                 "libsync",
                 "libdmabufheap",
+                "vendor.qti.hardware.hexlp-V2-ndk",
+                "libbinder_ndk",
+                "libnativewindow",
                 "libc++",
                 "libc",
                 "libm",
@@ -4438,6 +4429,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libllvm-qcom.so",
             ],
             shared_libs: [
+                "libgsl",
                 "liblog",
                 "libc++",
                 "libc",
@@ -15121,6 +15113,58 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.hexlp-V2-ndk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.hexlp-V2-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libnativewindow",
+                "android.hardware.common-V2-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.snapdragonServices-V2-ndk",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.snapdragonServices-V2-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
                 "libc++",
                 "libc",
                 "libm",

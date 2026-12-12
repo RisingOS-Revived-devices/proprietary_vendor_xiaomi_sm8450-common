@@ -297,7 +297,6 @@ PRODUCT_PACKAGES += \
     libQtiRilLoadable \
     libadm \
     libadreno_app_profiles \
-    libadreno_compiler_cl \
     libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
@@ -716,6 +715,8 @@ PRODUCT_PACKAGES += \
     vendor.qti.latency@2.1 \
     vendor.qti.memory.pasrmanager@1.0 \
     vendor.qti.memory.pasrmanager@1.1 \
+    vendor.qti.hardware.hexlp-V2-ndk \
+    vendor.qti.snapdragonServices-V2-ndk \
     vendor.qti.qspmhal-V1-ndk \
     vendor.qti.qspmhal-impl \
     vendor.qti.qspmhal@1.0-impl \
