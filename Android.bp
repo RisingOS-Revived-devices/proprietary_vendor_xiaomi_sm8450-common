@@ -20209,3 +20209,153 @@ filegroup {
         "proprietary/vendor/etc/qcril_database/upgrade/other/9_version_update_ecc_table.sql",
     ],
 }
+
+// BoostFramework (QTI CLO perf stack) — stok zeus OS3.0.3.0, vendor perf HAL (HIDL 2.3) ile birebir çift
+dex_import {
+    name: "QPerformance",
+    owner: "xiaomi",
+    jars: ["proprietary/system/framework/QPerformance.jar"],
+}
+
+dex_import {
+    name: "UxPerformance",
+    owner: "xiaomi",
+    jars: ["proprietary/system/framework/UxPerformance.jar"],
+}
+
+dex_import {
+    name: "QXPerformance",
+    owner: "xiaomi",
+    jars: ["proprietary/system/framework/QXPerformance.jar"],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.iop@2.0",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.hardware.iop@2.0.so"],
+            shared_libs: ["libhidlbase", "liblog", "libutils", "libcutils", "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.perf2-V1-ndk",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/vendor.qti.hardware.perf2-V1-ndk.so"],
+            shared_libs: ["libbinder_ndk", "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqti-perfd-client_system",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libqti-perfd-client_system.so"],
+            shared_libs: [
+                "libcutils", "libutils", "liblog",
+                "vendor.qti.hardware.perf@2.2", "vendor.qti.hardware.perf@2.3",
+                "vendor.qti.hardware.perf2-V1-ndk",
+                "libhidlbase", "libbase", "libbinder_ndk",
+                "libc++", "libc", "libm", "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqti-iopd-client_system",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libqti-iopd-client_system.so"],
+            shared_libs: [
+                "libcutils", "libutils", "libxml2", "liblog",
+                "vendor.qti.hardware.iop@2.0", "libhidlbase", "libqti-perfd-client_system",
+                "libc++", "libc", "libm", "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqti_performance",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libqti_performance.so"],
+            shared_libs: [
+                "libnativehelper", "libcutils", "liblog", "libutils", "libbase",
+                "vendor.qti.hardware.iop@2.0", "libhidlbase", "libqti-perfd-client_system",
+                "libc++", "libc", "libm", "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqti-at",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libqti-at.so"],
+            shared_libs: [
+                "libcutils", "libutils", "liblog", "libxml2", "libqti-perfd-client_system",
+                "libc++", "libc", "libm", "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    system_ext_specific: true,
+    prefer: true,
+}
+
+cc_prebuilt_binary {
+    name: "perfservice",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/bin/perfservice"],
+            shared_libs: ["liblog", "libutils", "libbinder", "libavservices_minijail", "libc++", "libc", "libm", "libdl"],
+        },
+    },
+    compile_multilib: "64",
+    strip: { none: true },
+    prefer: true,
+    init_rc: ["proprietary/system_ext/etc/init/perfservice.rc"],
+    required: ["perfservice.policy"],
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "perfservice.policy",
+    owner: "xiaomi",
+    src: "proprietary/system_ext/etc/seccomp_policy/perfservice.policy",
+    sub_dir: "seccomp_policy",
+    system_ext_specific: true,
+}

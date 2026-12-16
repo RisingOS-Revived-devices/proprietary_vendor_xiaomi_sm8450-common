@@ -928,3 +928,19 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_BOOT_JARS += \
     WfdCommon
+
+# BoostFramework (QTI CLO perf stack)
+PRODUCT_PACKAGES += \
+    QPerformance \
+    UxPerformance \
+    QXPerformance \
+    libqti_performance \
+    libqti-perfd-client_system \
+    libqti-iopd-client_system \
+    vendor.qti.hardware.iop@2.0 \
+    vendor.qti.hardware.perf2-V1-ndk \
+    vendor.qti.hardware.perf@2.2 \
+    vendor.qti.hardware.perf@2.3 \
+    libqti-at \
+    perfservice \
+    perfservice.policy
