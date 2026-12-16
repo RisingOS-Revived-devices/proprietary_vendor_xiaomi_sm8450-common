@@ -944,3 +944,18 @@ PRODUCT_PACKAGES += \
     libqti-at \
     perfservice \
     perfservice.policy
+
+# PowerOpt (QTI vendor power optimization service, stock zeus HIDL)
+PRODUCT_PACKAGES += \
+    poweropt-service \
+    libpowercore \
+    libpowercallback \
+    libpsmoptfeature \
+    libstandbyfeature \
+    libvendorscenariopoweroptfeature \
+    libvideooptfeature \
+    vendor.qti.hardware.power.powermodule@1.0 \
+    poweropt_pwr_configs \
+    poweropt-service.rc \
+    vendor.qti.hardware.power.powermodule.xml \
+    vendor.display.config@1.0
