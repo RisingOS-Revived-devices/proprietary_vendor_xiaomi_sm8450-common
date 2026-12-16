@@ -959,3 +959,18 @@ PRODUCT_PACKAGES += \
     poweropt-service.rc \
     vendor.qti.hardware.power.powermodule.xml \
     vendor.display.config@1.0
+
+# PowerOpt LearningModule — QGPE (game) + AdaptLaunch/LightningLaunches
+PRODUCT_PACKAGES += \
+    libadaptlaunch \
+    libapengine \
+    liblearningmodule \
+    liblightninglaunches \
+    liblmthermallistner \
+    liblmutils-ns \
+    libmeters-ns \
+    libqti-iopd-client \
+    libqti-iopd \
+    poweropt_lm_configs \
+    vendor.qti.hardware.servicetracker@1.0 \
+    vendor.qti.hardware.servicetracker@1.1
