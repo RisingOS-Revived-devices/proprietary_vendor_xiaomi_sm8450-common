@@ -297,7 +297,9 @@ PRODUCT_PACKAGES += \
     libQtiRilLoadable \
     libadm \
     libadreno_app_profiles \
+    libadreno_compiler_cl \
     libadreno_utils \
+    libadreno_utils_cl \
     libadsp_default_listener \
     libadsprpc \
     libaudio_log_utils \
@@ -348,6 +350,7 @@ PRODUCT_PACKAGES += \
     libgpudataproducer \
     libgrpc++_unsecure_prebuilt \
     libgsl \
+    libgsl_cl \
     libhdr_stub \
     libhdr_tm \
     libhdrdynamic \
