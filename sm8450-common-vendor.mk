@@ -972,6 +972,7 @@ PRODUCT_PACKAGES += \
     liblightninglaunches \
     liblmthermallistner \
     liblmutils-ns \
+    libmeters \
     libmeters-ns \
     libqti-iopd-client \
     libqti-iopd \
