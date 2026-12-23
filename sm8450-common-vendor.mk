@@ -968,6 +968,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libadaptlaunch \
     libapengine \
+    libappclassifier \
     liblearningmodule \
     liblightninglaunches \
     liblmthermallistner \
@@ -976,6 +977,8 @@ PRODUCT_PACKAGES += \
     libmeters-ns \
     libqti-iopd-client \
     libqti-iopd \
+    libskewknob \
     poweropt_lm_configs \
+    vendor.qti.hardware.iop@2.0_vendor \
     vendor.qti.hardware.servicetracker@1.0 \
     vendor.qti.hardware.servicetracker@1.1

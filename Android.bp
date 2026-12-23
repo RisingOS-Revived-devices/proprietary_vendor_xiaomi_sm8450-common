@@ -20812,6 +20812,30 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libappclassifier",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libappclassifier.so"],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "liblearningmodule",
+                "libsqlite",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "liblearningmodule",
     owner: "xiaomi",
     strip: { none: true },
@@ -20867,20 +20891,47 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "liblmthermallistner",
+    name: "liblmutils-ns",
     owner: "xiaomi",
     strip: { none: true },
     target: {
         android_arm64: {
-            srcs: ["proprietary/vendor/lib64/liblmthermallistner.so"],
+            srcs: ["proprietary/vendor/lib64/liblmutils-ns.so"],
+            shared_libs: [
+                "liblog",
+                "libnl",
+                "vendor.qti.hardware.servicetracker@1.0",
+                "vendor.qti.hardware.iop@2.0_vendor",
+                "vendor.qti.hardware.servicetracker@1.1",
+                "libhidlbase",
+                "libsqlite",
+                "libutils",
+                "libqti-iopd",
+                "libqti-perfd",
+                "libqti-iopd-client",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libskewknob",
+    owner: "xiaomi",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/libskewknob.so"],
             shared_libs: [
                 "liblog",
                 "libc",
                 "libcutils",
-                "libhidlbase",
-                "libutils",
-                "libthermalclient",
-                "android.hardware.thermal@2.0",
                 "libc++",
                 "libm",
                 "libdl",
@@ -20893,24 +20944,18 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "liblmutils-ns",
+    name: "vendor.qti.hardware.iop@2.0_vendor",
     owner: "xiaomi",
+    stem: "vendor.qti.hardware.iop@2.0",
     strip: { none: true },
     target: {
         android_arm64: {
-            srcs: ["proprietary/vendor/lib64/liblmutils-ns.so"],
+            srcs: ["proprietary/vendor/lib64/vendor.qti.hardware.iop@2.0.so"],
             shared_libs: [
-                "liblog",
-                "libnl",
-                "vendor.qti.hardware.servicetracker@1.0",
-                "vendor.qti.hardware.iop@2.0",
-                "vendor.qti.hardware.servicetracker@1.1",
                 "libhidlbase",
-                "libsqlite",
+                "liblog",
                 "libutils",
-                "libqti-iopd",
-                "libqti-perfd",
-                "libqti-iopd-client",
+                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -20985,7 +21030,7 @@ cc_prebuilt_library_shared {
                 "libxml2",
                 "libqti-util",
                 "liblog",
-                "vendor.qti.hardware.iop@2.0",
+                "vendor.qti.hardware.iop@2.0_vendor",
                 "libhidlbase",
                 "libsqlite",
                 "libqti-perfd-client",
@@ -21006,7 +21051,7 @@ prebuilt_etc {
     owner: "xiaomi",
     soc_specific: true,
     sub_dir: "lm",
-    srcs: ["proprietary/vendor/etc/lm/AdaptLaunchFeature.xml", "proprietary/vendor/etc/lm/LightningLaunchesFeature.xml", "proprietary/vendor/etc/lm/QGPE.xml", "proprietary/vendor/etc/lm/QGPEActionMap.xml", ],
+    srcs: ["proprietary/vendor/etc/lm/AdaptLaunchFeature.xml", "proprietary/vendor/etc/lm/AppClassifierFeature.xml", "proprietary/vendor/etc/lm/LightningLaunchesFeature.xml", "proprietary/vendor/etc/lm/QGPE.xml", "proprietary/vendor/etc/lm/QGPEActionMap.xml", ],
 }
 
 cc_prebuilt_library_shared {
@@ -21023,7 +21068,7 @@ cc_prebuilt_library_shared {
                 "libqti-util",
                 "liblog",
                 "libhidlbase",
-                "vendor.qti.hardware.iop@2.0",
+                "vendor.qti.hardware.iop@2.0_vendor",
                 "libbase",
                 "libqti-iopd-client",
                 "libqti-perfd-client",
